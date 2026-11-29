@@ -8,6 +8,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import InterestGrid from "./components/InterestGrid";
 import FeaturedAttractions from "./components/FeaturedAttractions";
+import FieldMoments from "./components/FieldMoments";
 import DestinationsList from "./components/DestinationsList";
 import FeaturedPackages from "./components/FeaturedPackages";
 import BatwaTeaser from "./components/BatwaTeaser";
@@ -99,6 +100,7 @@ export default function App() {
           <>
             <Hero onNavigate={navigate} />
             <FeaturedAttractions />
+            <FieldMoments />
             <InterestGrid />
             <DestinationsList
               limit={6}
