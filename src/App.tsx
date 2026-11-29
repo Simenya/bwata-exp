@@ -7,6 +7,7 @@ import { useState, useEffect, useCallback } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import InterestGrid from "./components/InterestGrid";
+import FeaturedAttractions from "./components/FeaturedAttractions";
 import DestinationsList from "./components/DestinationsList";
 import FeaturedPackages from "./components/FeaturedPackages";
 import BatwaTeaser from "./components/BatwaTeaser";
@@ -97,6 +98,7 @@ export default function App() {
         {page === "home" && (
           <>
             <Hero onNavigate={navigate} />
+            <FeaturedAttractions />
             <InterestGrid />
             <DestinationsList
               limit={6}
