@@ -8,8 +8,9 @@ export const BRAND = {
   whatsappNumber: "256782380577", // WhatsApp line (international format, no leading 0)
   whatsappDisplay: "0782 380 577",
   social: {
-    facebook: "https://www.facebook.com/",
-    instagram: "https://www.instagram.com/",
+    facebook: "https://www.facebook.com/batwawiderexpedition",
+    instagram: "https://www.instagram.com/batwawiderexpedition",
+    linkedin: "https://www.linkedin.com/company/batwawiderexpedition",
     tripadvisor: "https://www.tripadvisor.com/",
   },
 } as const;

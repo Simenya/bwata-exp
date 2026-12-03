@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Star, MapPin, Phone, Mail } from "lucide-react";
+import { Facebook, Instagram, Linkedin, MapPin, Phone, Mail } from "lucide-react";
 import Logo from "./Logo";
 import { BRAND } from "../brand";
 import { team } from "../content";
@@ -44,7 +44,7 @@ export default function Footer({ onNavigate }: Props) {
               {[
                 { icon: Facebook, href: BRAND.social.facebook, label: "Facebook" },
                 { icon: Instagram, href: BRAND.social.instagram, label: "Instagram" },
-                { icon: Star, href: BRAND.social.tripadvisor, label: "TripAdvisor" },
+                { icon: Linkedin, href: BRAND.social.linkedin, label: "LinkedIn" },
               ].map(({ icon: Icon, href, label }) => (
                 <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center hover:bg-white/20 transition-colors" style={{ color: "#D4AF37" }}>
                   <Icon className="w-4 h-4" />
