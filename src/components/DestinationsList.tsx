@@ -1,13 +1,27 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { MapPin, ArrowUpRight } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { destinations } from "../content";
 import { useBooking } from "./BookingModal";
-import { Country } from "../types";
+import { Country, Page } from "../types";
 
 const countries: Country[] = ["Uganda", "Kenya", "Rwanda", "Tanzania"];
 
 const toCountry = (v?: string): Country | undefined => countries.find((c) => c.toLowerCase() === v?.toLowerCase());
+
+const itineraryByDestination: Partial<Record<string, string>> = {
+  murchison: "3-day-murchison",
+  kibale: "6-day-circuit",
+  "queen-elizabeth": "6-day-circuit",
+  bwindi: "6-day-circuit",
+  bunyonyi: "8-day-uganda-rwanda",
+  "masai-mara": "5-day-mara",
+  nakuru: "5-day-mara",
+  serengeti: "7-day-tanzania",
+  ngorongoro: "7-day-tanzania",
+  volcanoes: "4-day-rwanda",
+  kigali: "4-day-rwanda",
+};
 
 interface Props {
   /** Limit the number of cards (used on the home page) */
@@ -15,6 +29,7 @@ interface Props {
   heading?: string;
   intro?: string;
   onSeeAll?: () => void;
+  onNavigate: (page: Page, id?: string) => void;
   /** country to show first (e.g. from the menu), case-insensitive */
   initialCountry?: string;
 }
@@ -24,6 +39,7 @@ export default function DestinationsList({
   heading = "Destinations Across East Africa",
   intro = "Kenya, Rwanda, Uganda and Tanzania. Pick a country to see where we go.",
   onSeeAll,
+  onNavigate,
   initialCountry,
 }: Props) {
   const { openBooking } = useBooking();
@@ -100,14 +116,18 @@ export default function DestinationsList({
                     </li>
                   ))}
                 </ul>
-                <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-gray-500">{d.country}</span>
+                <div className="grid grid-cols-2 gap-3 mt-auto pt-4 border-t border-white/10">
                   <button
                     onClick={() => openBooking(d.name)}
-                    aria-label={`Ask about ${d.name}`}
-                    className="flex items-center justify-center w-10 h-10 rounded-xl bg-brand-gold/15 text-brand-gold group-hover:bg-brand-gold group-hover:text-[#080C0A] transition-all cursor-pointer"
+                    className="rounded-xl bg-brand-gold py-3 text-[11px] font-black uppercase tracking-wider text-[#080C0A] transition-colors hover:bg-white cursor-pointer"
                   >
-                    <ArrowUpRight className="w-5 h-5" />
+                    Book
+                  </button>
+                  <button
+                    onClick={() => onNavigate("packages", itineraryByDestination[d.id])}
+                    className="rounded-xl border border-white/15 py-3 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-white/10 cursor-pointer"
+                  >
+                    View Itinerary
                   </button>
                 </div>
               </div>

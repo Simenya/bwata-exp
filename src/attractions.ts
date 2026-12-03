@@ -1,7 +1,7 @@
 /**
  * Featured attractions. Every photo is from Wikimedia Commons under a Creative
  * Commons licence that requires attribution, so the credit travels with the
- * image data and is rendered next to each photo and in the credits list.
+ * image data and is exposed to crawlers as structured ImageObject metadata.
  * Files in /public/attractions are resized + compressed copies of the originals.
  */
 export interface PhotoCredit {

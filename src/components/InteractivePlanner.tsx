@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Check, X, Compass, MapPin, Moon, Utensils, Send, MessageSquare, Clock } from "lucide-react";
+import { Check, X, Compass, Moon, Utensils, Send, MessageSquare, Clock } from "lucide-react";
 import { packages } from "../content";
 import { useBooking } from "./BookingModal";
 
@@ -97,29 +97,20 @@ export default function InteractivePlanner({ initialId }: { initialId?: string }
                   transition={{ duration: 0.25 }}
                   className="space-y-5"
                 >
-                  <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-white/10 bg-brand-green">
-                    <img src={day.image} alt={day.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4 flex items-center gap-1 text-xs font-semibold" style={{ color: "#fff" }}>
-                      <MapPin className="w-4 h-4 text-brand-gold" />
-                      <span>{day.overnight}</span>
-                    </div>
-                  </div>
-
                   <div className="space-y-1">
                     <div className="text-[10px] font-mono text-brand-gold font-bold uppercase tracking-widest">Day {day.dayNumber}</div>
                     <h4 className="text-xl sm:text-2xl font-serif font-black text-white leading-tight">{day.title}</h4>
+                    <p className="text-sm text-gray-400">Your planned route and activities for this day.</p>
                   </div>
 
-                  <div className="relative pl-4 border-l border-brand-gold/30 space-y-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     {[
-                      ["Morning", day.morning],
-                      ["Afternoon", day.afternoon],
+                      ["First part of the day", day.morning],
+                      ["Later in the day", day.afternoon],
                     ].map(([label, text]) => (
-                      <div key={label} className="relative">
-                        <div className="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-brand-gold" />
+                      <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                         <h5 className="text-xs font-bold text-brand-gold uppercase tracking-wider">{label}</h5>
-                        <p className="text-sm text-gray-300 font-light mt-0.5 leading-relaxed">{text}</p>
+                        <p className="text-sm text-gray-300 font-light mt-2 leading-relaxed">{text}</p>
                       </div>
                     ))}
                   </div>

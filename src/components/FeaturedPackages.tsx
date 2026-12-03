@@ -20,7 +20,7 @@ export default function FeaturedPackages({ onNavigate, featuredOnly = true }: Pr
     <section className="py-16 lg:py-24 bg-brand-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white tracking-tight">Featured Safaris</h2>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-white tracking-tight">{featuredOnly ? "Featured Safaris" : "All Safari Packages"}</h2>
           <p className="text-gray-400 max-w-md font-light text-sm">Hand-built journeys across Kenya, Rwanda, Uganda and Tanzania.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

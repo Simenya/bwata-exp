@@ -21,7 +21,6 @@ import AboutPage from "./components/AboutPage";
 import BatwaPage from "./components/BatwaPage";
 import ContactPage from "./components/ContactPage";
 import PageHeader from "./components/PageHeader";
-import InquiryForm from "./components/InquiryForm";
 import { BookingProvider } from "./components/BookingModal";
 import WhatsAppFloat from "./components/WhatsAppFloat";
 import MobileActionBar from "./components/MobileActionBar";
@@ -105,26 +104,11 @@ export default function App() {
             <DestinationsList
               limit={6}
               heading="Where We Take You"
+              onNavigate={navigate}
               onSeeAll={() => navigate("destinations")}
             />
-            <FeaturedPackages onNavigate={navigate} />
             <BatwaTeaser onNavigate={navigate} />
             <Testimonials />
-            <section className="py-16 lg:py-24 bg-brand-cream">
-              <div className="max-w-6xl mx-auto px-4 sm:px-6 grid gap-10 lg:grid-cols-2 lg:items-center">
-                <div className="space-y-5 text-center lg:text-left">
-                  <h2 className="text-3xl sm:text-5xl font-serif font-black text-white leading-tight">Ready to Start Your Journey?</h2>
-                  <p className="text-gray-400 font-light max-w-md mx-auto lg:mx-0">
-                    Tell us where and when. We will build the route and reply with a tailored itinerary.
-                  </p>
-                  <div className="text-sm text-gray-300 space-y-1">
-                    <p>{BRAND.email}</p>
-                    <p>{BRAND.whatsappDisplay} · WhatsApp &amp; calls</p>
-                  </div>
-                </div>
-                <InquiryForm />
-              </div>
-            </section>
           </>
         )}
 
@@ -139,7 +123,7 @@ export default function App() {
               subtitle="The Masai Mara, Rwanda's volcanoes, Uganda's forests and Tanzania's Serengeti."
               image={images.savannahSunset}
             />
-            <DestinationsList heading="All Destinations" initialCountry={param} />
+            <DestinationsList heading="All Destinations" initialCountry={param} onNavigate={navigate} />
             <InterestGrid />
           </>
         )}

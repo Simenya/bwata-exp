@@ -52,25 +52,14 @@ function Card({ a, i }: { a: Attraction; i: number }) {
         <p className={`font-light leading-relaxed ${large ? "max-w-xl text-sm" : "line-clamp-3 text-xs"}`} style={{ color: "#e5e7eb" }}>
           {a.blurb}
         </p>
-        <div className="space-y-2 pt-1">
-          <button
-            type="button"
-            onClick={() => openBooking(a.title)}
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-brand-gold px-4 py-2 text-xs font-bold uppercase tracking-wider transition hover:brightness-110"
-            style={{ color: "#0b120f" }}
-          >
-            Plan this trip <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-          <a
-            href={a.credit.source}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="block text-[10px] leading-snug underline-offset-2 hover:underline"
-            style={{ color: "#d1d5db" }}
-          >
-            Photo: {a.credit.author} · {a.credit.licence} · Wikimedia Commons
-          </a>
-        </div>
+        <button
+          type="button"
+          onClick={() => openBooking(a.title)}
+          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-brand-gold px-4 py-2 text-xs font-bold uppercase tracking-wider transition hover:brightness-110"
+          style={{ color: "#0b120f" }}
+        >
+          Plan this trip <ArrowRight className="h-3.5 w-3.5" />
+        </button>
       </div>
     </motion.article>
   );
@@ -83,8 +72,24 @@ export default function FeaturedAttractions({
   heading?: string;
   intro?: string;
 }) {
+  const imageCredits = {
+    "@context": "https://schema.org",
+    "@graph": attractions.map((a) => ({
+      "@type": "ImageObject",
+      name: a.title,
+      caption: a.alt,
+      contentUrl: `${base}attractions/${a.image}-1600.webp`,
+      creator: { "@type": "Person", name: a.credit.author },
+      creditText: `Photo by ${a.credit.author} via Wikimedia Commons`,
+      license: a.credit.licenceUrl,
+      acquireLicensePage: a.credit.source,
+      copyrightNotice: `${a.credit.author} · ${a.credit.licence}`,
+    })),
+  };
+
   return (
     <section id="attractions" className="bg-brand-cream py-16 lg:py-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(imageCredits) }} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl space-y-3 text-center">
           <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-brand-gold">Uganda highlights</p>
@@ -100,27 +105,6 @@ export default function FeaturedAttractions({
           ))}
         </div>
 
-        <details className="mx-auto mt-8 max-w-3xl rounded-2xl border border-white/10 px-5 py-3 text-xs text-gray-400">
-          <summary className="cursor-pointer select-none font-semibold text-gray-300">Photo credits</summary>
-          <p className="mt-3 leading-relaxed">
-            Photos are from Wikimedia Commons, used under Creative Commons licences. They were resized and compressed for
-            this site; no other changes were made.
-          </p>
-          <ul className="mt-3 space-y-1.5">
-            {attractions.map((a) => (
-              <li key={a.id}>
-                <span className="font-medium text-gray-300">{a.title}:</span> photo by {a.credit.author},{" "}
-                <a href={a.credit.licenceUrl} target="_blank" rel="noreferrer noopener" className="underline">
-                  {a.credit.licence}
-                </a>
-                ,{" "}
-                <a href={a.credit.source} target="_blank" rel="noreferrer noopener" className="underline">
-                  original on Wikimedia Commons
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
       </div>
     </section>
   );

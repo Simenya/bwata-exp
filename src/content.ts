@@ -21,6 +21,22 @@ const IMG = {
   mweya: "https://ik.imagekit.io/simenya/assets/mweya_safari_lodge.jpg",
   batwa: `${import.meta.env.BASE_URL}batwa-experience.jpg`,
   cultural: `${import.meta.env.BASE_URL}cultural.jpg`,
+  categoryFlamingos: `${import.meta.env.BASE_URL}categories/nakuru-flamingos.webp`,
+  categoryBatwa: `${import.meta.env.BASE_URL}categories/batwa-fire-making.webp`,
+  categoryMurchison: `${import.meta.env.BASE_URL}categories/murchison-falls.webp`,
+  categoryEnkurungu: `${import.meta.env.BASE_URL}categories/enkurungu-bird.webp`,
+  destinationMurchison: `${import.meta.env.BASE_URL}destinations/murchison-buffaloes.webp`,
+  destinationQueenElizabeth: `${import.meta.env.BASE_URL}destinations/queen-elizabeth-elephants.webp`,
+  destinationBunyonyi: `${import.meta.env.BASE_URL}destinations/lake-bunyonyi.webp`,
+  destinationJinja: `${import.meta.env.BASE_URL}destinations/jinja-rafting.webp`,
+  destinationNaivasha: `${import.meta.env.BASE_URL}destinations/lake-naivasha.webp`,
+  destinationNgorongoro: `${import.meta.env.BASE_URL}destinations/ngorongoro-crater.webp`,
+  destinationKigali: `${import.meta.env.BASE_URL}destinations/kigali.webp`,
+  destinationSerengeti: `${import.meta.env.BASE_URL}destinations/serengeti.webp`,
+  destinationNyungwe: `${import.meta.env.BASE_URL}destinations/nyungwe-forest.webp`,
+  destinationAmboseli: `${import.meta.env.BASE_URL}destinations/amboseli.webp`,
+  destinationVolcanoes: `${import.meta.env.BASE_URL}destinations/volcanoes-rwanda.webp`,
+  destinationZanzibar: `${import.meta.env.BASE_URL}destinations/zanzibar-beach.webp`,
 };
 
 export const images = IMG;
@@ -39,7 +55,7 @@ export const destinations: Destination[] = [
       "Game drives: lions, elephants, giraffe, buffalo",
       "Add Ziwa Rhino Sanctuary on the way to complete a Big 5 circuit",
     ],
-    image: IMG.lions,
+    image: IMG.destinationMurchison,
     operation: "direct",
   },
   {
@@ -69,7 +85,7 @@ export const destinations: Destination[] = [
       "Kazinga Channel boat cruise",
       "Morning and evening game drives",
     ],
-    image: IMG.mweya,
+    image: IMG.destinationQueenElizabeth,
     operation: "direct",
   },
   {
@@ -95,7 +111,7 @@ export const destinations: Destination[] = [
     summary:
       "A terraced-hill lake with 29 islands and no hippos or crocodiles, so it is safe for swimming and canoeing. The perfect recovery stop after gorilla trekking.",
     highlights: ["Dug-out canoe trips", "Island visits", "Sunset viewpoints"],
-    image: IMG.forest,
+    image: IMG.destinationBunyonyi,
     operation: "direct",
   },
   {
@@ -106,7 +122,7 @@ export const destinations: Destination[] = [
     summary:
       "The adventure capital of East Africa, where the Nile leaves Lake Victoria. White-water rafting, quad biking, boat trips and bungee jumping.",
     highlights: ["White-water rafting", "Source of the Nile boat trip", "Quad biking & bungee"],
-    image: IMG.plains,
+    image: IMG.destinationJinja,
     operation: "direct",
   },
   {
@@ -141,7 +157,7 @@ export const destinations: Destination[] = [
     summary:
       "Big elephant herds in front of Mount Kilimanjaro's snowcap, the classic East African postcard.",
     highlights: ["Elephant herds", "Kilimanjaro views", "Observation Hill"],
-    image: IMG.plains,
+    image: IMG.destinationAmboseli,
     operation: "partner",
   },
   {
@@ -152,7 +168,7 @@ export const destinations: Destination[] = [
     summary:
       "Rift Valley lakes with great birdlife, rhinos and giraffes, easy to add to a Mara trip.",
     highlights: ["Rhino and giraffe viewing", "Birdlife", "Boat rides on Lake Naivasha"],
-    image: IMG.zebras,
+    image: IMG.destinationNaivasha,
     operation: "partner",
   },
 
@@ -165,7 +181,7 @@ export const destinations: Destination[] = [
     summary:
       "The endless plains of the Serengeti, the classic wildebeest migration landscape and one of the best big-cat parks on earth.",
     highlights: ["Big cat game drives", "Migration herds", "Optional balloon safari"],
-    image: IMG.savannahSunset,
+    image: IMG.destinationSerengeti,
     operation: "partner",
   },
   {
@@ -176,7 +192,7 @@ export const destinations: Destination[] = [
     summary:
       "A collapsed volcano whose floor holds dense wildlife year-round, including black rhino.",
     highlights: ["Crater floor game drive", "Black rhino chance", "Maasai highlands"],
-    image: IMG.lions,
+    image: IMG.destinationNgorongoro,
     operation: "partner",
   },
   {
@@ -187,7 +203,7 @@ export const destinations: Destination[] = [
     summary:
       "Spice tours, historic Stone Town and white-sand beaches. A natural end to a safari.",
     highlights: ["Stone Town walking tour", "Spice farm visit", "Beach time"],
-    image: IMG.lodge,
+    image: IMG.destinationZanzibar,
     operation: "partner",
   },
 
@@ -200,7 +216,7 @@ export const destinations: Destination[] = [
     summary:
       "Mountain gorilla trekking and golden monkey tracking in the Virunga volcano range. Easy to combine with Uganda's Bwindi on one trip.",
     highlights: ["Mountain gorilla trekking", "Golden monkey tracking", "Dian Fossey hike"],
-    image: IMG.gorilla,
+    image: IMG.destinationVolcanoes,
     operation: "partner",
   },
   {
@@ -211,7 +227,7 @@ export const destinations: Destination[] = [
     summary:
       "One of Africa's oldest rainforests, with chimpanzee trekking and a canopy walkway above the treetops.",
     highlights: ["Chimpanzee trekking", "Canopy walkway", "13 primate species"],
-    image: IMG.forest,
+    image: IMG.destinationNyungwe,
     operation: "partner",
   },
   {
@@ -222,21 +238,18 @@ export const destinations: Destination[] = [
     summary:
       "A clean, welcoming capital with the Kigali Genocide Memorial, craft markets and coffee tours.",
     highlights: ["Genocide Memorial", "Craft markets", "Coffee tour"],
-    image: IMG.lodge,
+    image: IMG.destinationKigali,
     operation: "partner",
   },
 ];
 
 export const interests: Interest[] = [
-  { id: "gorilla", title: "Gorilla & Primate Trekking", blurb: "Mountain gorillas in Uganda and Rwanda, chimps in Kibale and Nyungwe.", image: IMG.gorilla },
-  { id: "wildlife", title: "Wildlife Safari", blurb: "Big Five game drives from the Masai Mara to the Serengeti.", image: IMG.lions },
+  { id: "wildlife", title: "Wildlife Safari", blurb: "From flamingos and forest birds to classic game drives across East Africa.", image: IMG.categoryFlamingos },
   { id: "eco", title: "Eco Tours", blurb: "Low-impact trips that protect wild places and support local people.", image: IMG.forest },
   { id: "family", title: "Family Safari", blurb: "Gentle pacing and child-friendly stops for all ages.", image: IMG.gameDrive },
-  { id: "honeymoon", title: "Honeymoon", blurb: "Romantic lodges, sunsets and private game drives for two.", image: IMG.savannahSunset },
-  { id: "cultural", title: "Cultural Tours", blurb: "Meet Batwa, Maasai and local communities, respectfully.", image: IMG.cultural },
-  { id: "birding", title: "Birding & Nature", blurb: "Shoebill, turacos and endless birdlife across the region.", image: IMG.mweya },
-  { id: "adventure", title: "Active Adventure", blurb: "Rafting, hiking, canoeing and cycling.", image: IMG.hills },
-  { id: "luxury", title: "Luxury & Photography", blurb: "Premium lodges and photo-focused safaris.", image: IMG.lodge },
+  { id: "honeymoon", title: "Honeymoon", blurb: "Private journeys for two, including the dramatic scenery of Murchison Falls.", image: IMG.categoryMurchison },
+  { id: "cultural", title: "Cultural Tours", blurb: "Meet Batwa and other East African communities through respectful, community-led experiences.", image: IMG.categoryBatwa },
+  { id: "birding", title: "Birding & Nature", blurb: "Discover Uganda's colourful forest and savannah birdlife with experienced local guides.", image: IMG.categoryEnkurungu },
 ];
 
 const day = (
@@ -247,15 +260,16 @@ const day = (
   overnight: string,
   image: string,
   activity = title
-) => ({ dayNumber, title, activity, morning, afternoon, overnight, meals: "Full board (confirmed in quote)", image });
+) => ({ dayNumber, title, activity, morning, afternoon, overnight, meals: "As confirmed in your final quote", image });
 
 const COMMON_INCLUSIONS = [
   "Ground transport in a 4x4 safari vehicle (from Kampala on Uganda routes)",
   "Professional English-speaking driver/guide",
   "Park entrance fees as itemised in your quote",
-  "Batwa community fee (where the Batwa visit is part of the itinerary)",
   "Accommodation and meals as itemised in your quote",
 ];
+
+const BATWA_INCLUSIONS = [...COMMON_INCLUSIONS, "Batwa community fee for the community-led cultural experience"];
 
 const COMMON_EXCLUSIONS = [
   "Gorilla trekking permits (we arrange them separately)",
@@ -339,7 +353,7 @@ export const packages: Itinerary[] = [
       day(5, "Ishasha to Bwindi", "Tree-climbing lion search in Ishasha.", "Arrive in Bwindi.", "Lodge, Bwindi", IMG.bwindi, "Ishasha & Bwindi"),
       day(6, "Gorillas & Batwa Experience", "Mountain gorilla trekking (permit required).", "Batwa Cultural Experience, then depart or extend.", "Departure / onward", IMG.bwindiTrek, "Gorillas & Batwa"),
     ],
-    inclusions: COMMON_INCLUSIONS,
+    inclusions: BATWA_INCLUSIONS,
     exclusions: COMMON_EXCLUSIONS,
   },
   {
@@ -383,7 +397,7 @@ export const packages: Itinerary[] = [
       day(7, "To Kigali", "Drive to Kigali.", "City tour and Genocide Memorial.", "Hotel, Kigali", IMG.lodge),
       day(8, "Departure", "Craft market or coffee tour.", "Airport transfer.", "Departure", IMG.plains),
     ],
-    inclusions: COMMON_INCLUSIONS,
+    inclusions: BATWA_INCLUSIONS,
     exclusions: ["Gorilla trekking permits in Uganda and Rwanda (we arrange them separately)", "Visas (East Africa Tourist Visa where applicable), flights, insurance, tips"],
   },
   {
@@ -407,7 +421,7 @@ export const packages: Itinerary[] = [
       day(9, "Masai Mara Full Day", "Full-day game drives for the Big Five (Great Migration in season).", "Optional Maasai cultural visit.", "Camp / lodge, Masai Mara", IMG.lions),
       day(10, "Departure", "Morning game drive, then transfer to Nairobi.", "Onward flights.", "Departure", IMG.plains),
     ],
-    inclusions: [...COMMON_INCLUSIONS, "Masai Mara portion arranged through Kenyan partners on the same booking"],
+    inclusions: [...BATWA_INCLUSIONS, "Masai Mara portion arranged through Kenyan partners on the same booking"],
     exclusions: [...COMMON_EXCLUSIONS, "Kenya visa / eTA"],
   },
 ];
