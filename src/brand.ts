@@ -4,7 +4,7 @@ export const BRAND = {
   tagline: "Safaris & Cultural Journeys Across East Africa",
   email: "batwawiderexpeditions@gmail.com",
   domain: "https://batwawiderexpeditiontours.com",
-  office: "Kampala, Uganda",
+  office: "Kitende, Kampala, opposite Pavillion Hotel",
   whatsappNumber: "256782380577", // WhatsApp line (international format, no leading 0)
   whatsappDisplay: "0782 380 577",
   social: {

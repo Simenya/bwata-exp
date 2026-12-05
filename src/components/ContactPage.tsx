@@ -4,8 +4,10 @@ import InquiryForm from "./InquiryForm";
 import { BRAND, whatsappLink } from "../brand";
 import { team, images } from "../content";
 
+const OFFICE_MAP_URL = "https://maps.app.goo.gl/tZv8gjSuTzm1rsLaA";
+
 export default function ContactPage() {
-  const [, edith, bukenya] = team;
+  const [, ugandaContact, usaContact] = team;
   return (
     <>
       <PageHeader kicker="Contact & Booking" title="Plan Your Safari" subtitle="Message us, call us, or send the form. We reply with a tailored quote." image={images.savannahSunset} />
@@ -29,28 +31,33 @@ export default function ContactPage() {
                   <span className="block text-xs font-normal opacity-90">{BRAND.whatsappDisplay}</span>
                 </span>
               </a>
-              <a href={`tel:${edith.tel}`} className="flex items-center gap-4 px-6 py-5 text-white hover:bg-white/5 transition">
+              <a href={`tel:${ugandaContact.tel}`} className="flex items-center gap-4 px-6 py-5 text-white hover:bg-white/5 transition">
                 <Phone className="w-5 h-5 text-brand-gold shrink-0" />
                 <span className="text-sm">
-                  Call {edith.name.split(" ")[0]} <span className="text-gray-400 text-xs">({edith.role})</span>
-                  <span className="block text-xs text-gray-400">{edith.phone}</span>
+                  Uganda Booking Line
+                  <span className="block text-xs text-gray-400">{ugandaContact.phone}</span>
                 </span>
               </a>
-              <a href={`tel:${bukenya.tel}`} className="flex items-center gap-4 px-6 py-5 text-white hover:bg-white/5 transition">
+              <a href={`tel:${usaContact.tel}`} className="flex items-center gap-4 px-6 py-5 text-white hover:bg-white/5 transition">
                 <Phone className="w-5 h-5 text-brand-gold shrink-0" />
                 <span className="text-sm">
-                  Call {bukenya.name.split(" ")[0]} <span className="text-gray-400 text-xs">(USA liaison)</span>
-                  <span className="block text-xs text-gray-400">{bukenya.phone}</span>
+                  USA Booking Line
+                  <span className="block text-xs text-gray-400">{usaContact.phone}</span>
                 </span>
               </a>
               <a href={`mailto:${BRAND.email}`} className="flex items-center gap-4 px-6 py-5 text-white hover:bg-white/5 transition">
                 <Mail className="w-5 h-5 text-brand-gold shrink-0" />
                 <span className="text-sm break-all">{BRAND.email}</span>
               </a>
-              <div className="flex items-center gap-4 px-6 py-5 text-white">
+              <a
+                href={OFFICE_MAP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-4 px-6 py-5 text-white hover:bg-white/5 transition"
+              >
                 <MapPin className="w-5 h-5 text-brand-gold shrink-0" />
                 <span className="text-sm">Head Office: {BRAND.office}</span>
-              </div>
+              </a>
               <div className="flex divide-x divide-white/10">
                 {[
                   { icon: Facebook, href: BRAND.social.facebook, label: "Facebook" },
@@ -66,8 +73,8 @@ export default function ContactPage() {
 
             <div className="flex-1 min-h-[260px] overflow-hidden rounded-3xl border border-white/10 shadow-md">
               <iframe
-                title="Batwa Wider Expedition head office, Kampala"
-                src="https://www.google.com/maps?q=Kampala,Uganda&output=embed"
+                title="Batwa Wider Expedition head office opposite Pavillion Hotel, Kitende"
+                src="https://www.google.com/maps?q=Pavillion+Hotel,+Kitende,+Kampala,+Uganda&output=embed"
                 className="w-full h-full min-h-[260px] border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

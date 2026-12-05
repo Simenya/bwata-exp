@@ -6,6 +6,12 @@ import { useBooking } from "./BookingModal";
 import { Page } from "../types";
 
 const slides = [
+  {
+    image: `${import.meta.env.BASE_URL}hero/batwa-cover.webp`,
+    title: "Batwa Wider Expeditions Tours Ltd",
+    text: "Rooted in culture. Guided by nature. Crafted for you.",
+    featured: true,
+  },
   { image: images.gorilla, title: "Gorilla & Primate Trekking", text: "From Rwanda's volcanoes to Uganda's Bwindi forest" },
   { image: images.lions, title: "The Masai Mara & the Big Five", text: "Wildlife adventures in Kenya and Tanzania" },
   { image: images.cultural, title: "Authentic Cultural Journeys", text: "Community-led, respectful and unforgettable" },
@@ -54,7 +60,10 @@ export default function Hero({ onNavigate }: HeroProps) {
             transition={{ duration: 0.6 }}
             className="space-y-5"
           >
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-black tracking-tight leading-[1.12]" style={{ color: "#fff" }}>
+            <h1
+              className={`text-4xl sm:text-5xl lg:text-6xl font-serif font-black tracking-tight leading-[1.12] ${slide.featured ? "hero-brand-title" : ""}`}
+              style={{ color: slide.featured ? "#E5C158" : "#fff" }}
+            >
               {slide.title}
             </h1>
             <p className="text-lg sm:text-xl max-w-2xl mx-auto font-light tracking-wide" style={{ color: "#D4AF37" }}>{slide.text}</p>

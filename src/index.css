@@ -105,6 +105,26 @@
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
+#home .hero-brand-title {
+  color: #e5c158 !important;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 18px rgba(212, 175, 55, 0.5),
+    0 0 42px rgba(212, 175, 55, 0.25),
+    0 5px 22px rgba(0, 0, 0, 0.75);
+}
+
+/* Keep the native booking dropdown readable and clickable in both themes. */
+.inquiry-select {
+  color-scheme: dark;
+  pointer-events: auto;
+}
+
+.inquiry-select option {
+  background-color: #121a16;
+  color: #ffffff !important;
+}
+
 /* Custom styles for smooth luxury borders and parallax vibe */
 .safari-glass {
   background: var(--glass-bg);

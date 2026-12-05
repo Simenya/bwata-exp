@@ -96,7 +96,7 @@ export default function Footer({ onNavigate }: Props) {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-light" style={{ color: "#9ca3af" }}>
+        <div className="flex items-center justify-center text-center text-xs font-light" style={{ color: "#9ca3af" }}>
           <span>© {year} {BRAND.name}. All rights reserved.</span>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { Send, CheckCircle2 } from "lucide-react";
 import { BRAND } from "../brand";
 import { packages, interests } from "../content";
@@ -10,6 +10,8 @@ interface InquiryFormProps {
   variant?: "general" | "batwa";
   title?: string;
   subtitle?: string;
+  /** Move keyboard focus into the modal form when it opens. */
+  focusOnOpen?: boolean;
 }
 
 const ENDPOINT =
@@ -23,7 +25,10 @@ export default function InquiryForm({
   variant = "general",
   title = "Book Your Safari",
   subtitle = "Tell us your dates and group size. We reply with a tailored quote, usually within a day.",
+  focusOnOpen = false,
 }: InquiryFormProps) {
+  const nameRef = useRef<HTMLInputElement>(null);
+  const packageRef = useRef<HTMLSelectElement>(null);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -33,6 +38,14 @@ export default function InquiryForm({
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  useEffect(() => {
+    if (!focusOnOpen) return;
+    const frame = window.requestAnimationFrame(() => {
+      (defaultPackage ? packageRef.current : nameRef.current)?.focus();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [defaultPackage, focusOnOpen]);
 
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -82,7 +95,7 @@ export default function InquiryForm({
     variant === "batwa" ? "Batwa Cultural Experience booking" : "Safari enquiry"
   )}&body=${encodeURIComponent(buildMessage())}`;
 
-  const options = [
+  const standardOptions = [
     ...(variant === "batwa" ? ["Batwa Cultural Experience (add-on to my Bwindi trip)"] : []),
     ...packages.map((p) => p.name),
     ...interests.map((i) => i.title),
@@ -92,6 +105,10 @@ export default function InquiryForm({
     "Tanzania",
     "Custom / not sure yet",
   ];
+  const options =
+    defaultPackage && !standardOptions.some((option) => option.toLowerCase() === defaultPackage.toLowerCase())
+      ? [defaultPackage, ...standardOptions]
+      : standardOptions;
 
   if (status === "sent") {
     return (
@@ -117,7 +134,7 @@ export default function InquiryForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label className="space-y-1.5 text-xs font-bold uppercase tracking-wider text-gray-300">
           Name
-          <input required value={form.name} onChange={set("name")} className={inputCls} placeholder="Your full name" autoComplete="name" />
+          <input ref={nameRef} required value={form.name} onChange={set("name")} className={inputCls} placeholder="Your full name" autoComplete="name" />
         </label>
         <label className="space-y-1.5 text-xs font-bold uppercase tracking-wider text-gray-300">
           Email
@@ -135,7 +152,14 @@ export default function InquiryForm({
 
       <label className="block space-y-1.5 text-xs font-bold uppercase tracking-wider text-gray-300">
         Package or interest
-        <select value={form.pkg} onChange={set("pkg")} className={inputCls}>
+        <select
+          ref={packageRef}
+          name="package"
+          aria-label="Package or interest"
+          value={form.pkg}
+          onChange={set("pkg")}
+          className={`${inputCls} inquiry-select cursor-pointer`}
+        >
           <option value="">Select a package or interest</option>
           {options.map((o) => (
             <option key={o} value={o}>

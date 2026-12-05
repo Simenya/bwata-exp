@@ -13,11 +13,9 @@ export const useBooking = () => useContext(Ctx);
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [interest, setInterest] = useState("");
-  const [nonce, setNonce] = useState(0);
 
   const openBooking = useCallback((i = "") => {
     setInterest(i);
-    setNonce((n) => n + 1);
     setOpen(true);
   }, []);
 
@@ -39,12 +37,14 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       {open && (
         <div
           className="fixed inset-0 z-[80] flex items-start sm:items-center justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm"
-          onClick={() => setOpen(false)}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setOpen(false);
+          }}
           role="dialog"
           aria-modal="true"
           aria-label="Book your safari"
         >
-          <div className="relative my-6 w-full max-w-xl" onClick={(e) => e.stopPropagation()}>
+          <div className="relative my-6 w-full max-w-xl">
             <button
               onClick={() => setOpen(false)}
               aria-label="Close"
@@ -52,7 +52,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
             >
               <X className="h-5 w-5" />
             </button>
-            <div key={nonce}><InquiryForm defaultPackage={interest} title="Book Your Safari" /></div>
+            <InquiryForm defaultPackage={interest} title="Book Your Safari" focusOnOpen />
           </div>
         </div>
       )}
