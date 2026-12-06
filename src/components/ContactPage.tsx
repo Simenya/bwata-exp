@@ -4,7 +4,7 @@ import InquiryForm from "./InquiryForm";
 import { BRAND, whatsappLink } from "../brand";
 import { team, images } from "../content";
 
-const OFFICE_MAP_URL = "https://maps.app.goo.gl/gZC1K2kQQXvC5rTq5";
+const OFFICE_MAP_URL = "https://maps.app.goo.gl/gvo89NV4q4DWm7kD8";
 
 export default function ContactPage() {
   const [, ugandaContact, usaContact] = team;
@@ -74,10 +74,11 @@ export default function ContactPage() {
             <div className="flex-1 min-h-[260px] overflow-hidden rounded-3xl border border-white/10 shadow-md">
               <iframe
                 title="Batwa Wider Expeditions Tours Ltd, Kitende"
-                src="https://www.google.com/maps?q=0.1911306,32.538057&z=17&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.7961211135357!2d32.53805700000001!3d0.19113059999999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177d9769c9460691%3A0x34aa7e5580e8f9e9!2sBatwa%20Wider%20Expeditions%20Tours%20Ltd!5e0!3m2!1sen!2srw!4v1796562641135!5m2!1sen!2srw"
                 className="w-full h-full min-h-[260px] border-0"
+                allowFullScreen
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin-when-cross-origin"
               />
             </div>
           </div>
