@@ -4,7 +4,7 @@ import InquiryForm from "./InquiryForm";
 import { BRAND, whatsappLink } from "../brand";
 import { team, images } from "../content";
 
-const OFFICE_MAP_URL = "https://maps.app.goo.gl/tZv8gjSuTzm1rsLaA";
+const OFFICE_MAP_URL = "https://maps.app.goo.gl/gZC1K2kQQXvC5rTq5";
 
 export default function ContactPage() {
   const [, ugandaContact, usaContact] = team;
@@ -73,8 +73,8 @@ export default function ContactPage() {
 
             <div className="flex-1 min-h-[260px] overflow-hidden rounded-3xl border border-white/10 shadow-md">
               <iframe
-                title="Batwa Wider Expedition head office opposite Pavillion Hotel, Kitende"
-                src="https://www.google.com/maps?q=Pavillion+Hotel,+Kitende,+Kampala,+Uganda&output=embed"
+                title="Batwa Wider Expeditions Tours Ltd, Kitende"
+                src="https://www.google.com/maps?q=0.1911306,32.538057&z=17&output=embed"
                 className="w-full h-full min-h-[260px] border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
