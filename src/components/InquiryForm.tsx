@@ -38,6 +38,7 @@ export default function InquiryForm({
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (!focusOnOpen) return;
@@ -68,6 +69,7 @@ export default function InquiryForm({
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus("sending");
+    setErrorMessage("");
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
@@ -84,9 +86,21 @@ export default function InquiryForm({
           Notes: form.message,
         }),
       });
-      if (!res.ok) throw new Error("bad response");
+      const result = (await res.json().catch(() => null)) as
+        | { success?: boolean | string; message?: string }
+        | null;
+      const rejected = result?.success === false || result?.success === "false";
+      if (!res.ok || rejected) {
+        const needsActivation = result?.message?.toLowerCase().includes("activation");
+        throw new Error(
+          needsActivation
+            ? "Our booking form is awaiting email activation. Please email us directly for now."
+            : "Your request could not be delivered. Please try again or email us directly."
+        );
+      }
       setStatus("sent");
-    } catch {
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : "Your request could not be delivered.");
       setStatus("error");
     }
   };
@@ -183,7 +197,7 @@ export default function InquiryForm({
       </button>
       {status === "error" && (
         <p className="text-xs text-red-400">
-          Sorry, that did not go through. Please try again or email us directly at{" "}
+          {errorMessage} Email us directly at{" "}
           <a href={mailto} className="underline">{BRAND.email}</a>.
         </p>
       )}

@@ -21,6 +21,7 @@ import AboutPage from "./components/AboutPage";
 import BatwaPage from "./components/BatwaPage";
 import ContactPage from "./components/ContactPage";
 import PageHeader from "./components/PageHeader";
+import PricingOffers from "./components/PricingOffers";
 import { BookingProvider } from "./components/BookingModal";
 import WhatsAppFloat from "./components/WhatsAppFloat";
 import MobileActionBar from "./components/MobileActionBar";
@@ -108,6 +109,7 @@ export default function App() {
               onSeeAll={() => navigate("destinations")}
             />
             <BatwaTeaser onNavigate={navigate} />
+            <PricingOffers />
             <Testimonials />
           </>
         )}
