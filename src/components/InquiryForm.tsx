@@ -14,8 +14,8 @@ interface InquiryFormProps {
 }
 
 const BOOKING_RECIPIENT = "batwawiderexpeditiontours@gmail.com";
-const ENDPOINT =
-  (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) || `https://formsubmit.co/ajax/${BOOKING_RECIPIENT}`;
+const ENDPOINT = "https://formsubmit.co/ajax/adf0e524e011a75b4a5d5c0a923f3401";
+const SUBMIT_TIMEOUT_MS = 15_000;
 
 const inputCls =
   "w-full bg-brand-cream border border-white/10 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-brand-gold/60 transition-colors placeholder:text-gray-500";
@@ -70,9 +70,12 @@ export default function InquiryForm({
     e.preventDefault();
     setStatus("sending");
     setErrorMessage("");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           _subject: variant === "batwa" ? "Batwa Cultural Experience booking" : "New safari booking enquiry",
@@ -100,8 +103,16 @@ export default function InquiryForm({
       }
       setStatus("sent");
     } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : "Your request could not be delivered.");
+      setErrorMessage(
+        error instanceof DOMException && error.name === "AbortError"
+          ? "The request timed out. Please try again or email us directly."
+          : error instanceof Error
+            ? error.message
+            : "Your request could not be delivered."
+      );
       setStatus("error");
+    } finally {
+      window.clearTimeout(timeout);
     }
   };
 
