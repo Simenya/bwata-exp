@@ -19,7 +19,7 @@ const offers = [
     note: "Forest heritage, storytelling and traditional skills.",
   },
   {
-    name: "Matoke Tour",
+    name: "Plantation Expriencing",
     location: "Kampala",
     duration: "Half day",
     originalPrice: 45,
