@@ -1,6 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { Send, CheckCircle2 } from "lucide-react";
-import { BRAND } from "../brand";
 import { packages, interests } from "../content";
 
 interface InquiryFormProps {
@@ -106,7 +105,7 @@ export default function InquiryForm({
     }
   };
 
-  const mailto = `mailto:${BRAND.email}?subject=${encodeURIComponent(
+  const mailto = `mailto:${BOOKING_RECIPIENT}?subject=${encodeURIComponent(
     variant === "batwa" ? "Batwa Cultural Experience booking" : "Safari enquiry"
   )}&body=${encodeURIComponent(buildMessage())}`;
 
@@ -199,7 +198,7 @@ export default function InquiryForm({
       {status === "error" && (
         <p className="text-xs text-red-400">
           {errorMessage} Email us directly at{" "}
-          <a href={mailto} className="underline">{BRAND.email}</a>.
+          <a href={mailto} className="underline">{BOOKING_RECIPIENT}</a>.
         </p>
       )}
     </form>
