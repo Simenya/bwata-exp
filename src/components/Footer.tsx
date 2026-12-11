@@ -17,12 +17,13 @@ const quick: { label: string; page: Page }[] = [
   { label: "Contact & Booking", page: "contact" },
 ];
 
-/** Booking numbers in international format; the main WhatsApp line comes first */
+/** Booking numbers in international format; Victor's line is intentionally third. */
 const intl = (local: string) => `+256 ${local.replace(/\s/g, "").slice(1).replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3")}`;
-const contacts = [
-  { tel: `+${BRAND.whatsappNumber}`, label: `+${BRAND.whatsappNumber.slice(0, 3)} ${BRAND.whatsappNumber.slice(3).replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3")}` },
-  ...team.filter((m) => m.tel !== `+${BRAND.whatsappNumber}`).map((m) => ({ tel: m.tel, label: m.phone.startsWith("+") ? m.phone : intl(m.phone) })),
-];
+const contactOrder = [team[1], team[2], team[0]];
+const contacts = contactOrder.map((member) => ({
+  tel: member.tel,
+  label: member.phone.startsWith("+") ? member.phone : intl(member.phone),
+}));
 
 const regions = ["Kenya Safaris", "Rwanda Safaris", "Uganda Safaris", "Tanzania Safaris", "Gorilla Trekking", "Birding Checklist"];
 

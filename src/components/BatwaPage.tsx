@@ -1,6 +1,7 @@
 import { Flame, Music, BookOpen, Leaf, Crosshair, Camera, Users } from "lucide-react";
 import PageHeader from "./PageHeader";
 import InquiryForm from "./InquiryForm";
+import PricingOffers from "./PricingOffers";
 import { images } from "../content";
 
 const activities = [
@@ -68,6 +69,8 @@ export default function BatwaPage() {
           </div>
         </div>
       </section>
+
+      <PricingOffers />
 
       <section className="pb-20 bg-brand-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
