@@ -35,15 +35,6 @@ const offers = [
     note: "A compact primate and community journey in southwestern Uganda.",
     featured: true,
   },
-  {
-    name: "Classic Uganda Safari",
-    location: "Uganda",
-    duration: "8 days",
-    originalPrice: 3600,
-    offerPrice: 3495,
-    note: "An extended wildlife, primate and cultural itinerary.",
-    featured: true,
-  },
 ];
 
 const usd = new Intl.NumberFormat("en-US", {
