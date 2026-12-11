@@ -14,9 +14,9 @@ interface InquiryFormProps {
   focusOnOpen?: boolean;
 }
 
-const BOOKING_RECIPIENT = "batwawiderexpeditions@gmail.com";
+const FORM_ID = "adf0e524e011a75b4a5d5c0a923f3401";
 const ENDPOINT =
-  (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) || `https://formsubmit.co/ajax/${BOOKING_RECIPIENT}`;
+  (import.meta.env.VITE_FORM_ENDPOINT as string | undefined) || `https://formsubmit.co/ajax/${FORM_ID}`;
 
 const inputCls =
   "w-full bg-brand-cream border border-white/10 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-brand-gold/60 transition-colors placeholder:text-gray-500";
